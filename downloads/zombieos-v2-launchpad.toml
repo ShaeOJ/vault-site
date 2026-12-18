@@ -1,0 +1,47 @@
+esp_toml_version = 1.0
+multipart = true
+chip = "esp32s3"
+supported_apps = [
+  "Gamma601 - Standalone",
+  "Gamma601 - Cluster Master",
+  "Gamma601 - Cluster Slave",
+  "GT801 - Standalone",
+  "GT801 - Cluster Master",
+  "GT801 - Cluster Slave",
+]
+
+["Gamma601 - Standalone"]
+console_baudrate = 115200
+readme.text = "https://vault.undergroundroots.ca/zombieos-v2-launchpad-readme.md"
+image.esp32s3.parts = ["https://vault.undergroundroots.ca/downloads/zombieos-gamma601-standalone.bin"]
+image.esp32s3.addresses = ["0x0"]
+
+["Gamma601 - Cluster Master"]
+console_baudrate = 115200
+readme.text = "https://vault.undergroundroots.ca/zombieos-v2-launchpad-readme.md"
+image.esp32s3.parts = ["https://vault.undergroundroots.ca/downloads/zombieos-gamma601-master.bin"]
+image.esp32s3.addresses = ["0x0"]
+
+["Gamma601 - Cluster Slave"]
+console_baudrate = 115200
+readme.text = "https://vault.undergroundroots.ca/zombieos-v2-launchpad-readme.md"
+image.esp32s3.parts = ["https://vault.undergroundroots.ca/downloads/zombieos-gamma601-slave.bin"]
+image.esp32s3.addresses = ["0x0"]
+
+["GT801 - Standalone"]
+console_baudrate = 115200
+readme.text = "https://vault.undergroundroots.ca/zombieos-v2-launchpad-readme.md"
+image.esp32s3.parts = ["https://vault.undergroundroots.ca/downloads/zombieos-gt801-standalone.bin"]
+image.esp32s3.addresses = ["0x0"]
+
+["GT801 - Cluster Master"]
+console_baudrate = 115200
+readme.text = "https://vault.undergroundroots.ca/zombieos-v2-launchpad-readme.md"
+image.esp32s3.parts = ["https://vault.undergroundroots.ca/downloads/zombieos-gt801-master.bin"]
+image.esp32s3.addresses = ["0x0"]
+
+["GT801 - Cluster Slave"]
+console_baudrate = 115200
+readme.text = "https://vault.undergroundroots.ca/zombieos-v2-launchpad-readme.md"
+image.esp32s3.parts = ["https://vault.undergroundroots.ca/downloads/zombieos-gt801-slave.bin"]
+image.esp32s3.addresses = ["0x0"]

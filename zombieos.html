@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>ZombieOS (ClusterAxe) — Distributed BitAxe Mining Firmware</title>
-<meta name="description" content="ZombieOS, formerly ClusterAxe: open-source ESP32-S3 firmware that clusters multiple BitAxe miners behind one pool connection — zero duplicate work, a unified dashboard, and a safe overclock tuner standalone firmware doesn't have.">
-<meta name="keywords" content="bitaxe firmware, clusteraxe, zombieos, esp32-s3 mining, bitaxe cluster, gamma turbo, esp-miner fork, open source bitcoin miner firmware">
+<title>ZombieOS v2 — Distributed BitAxe Mining Firmware</title>
+<meta name="description" content="ZombieOS v2: open-source ESP32-S3 firmware that clusters multiple BitAxe miners behind one pool connection — zero duplicate work, a unified dashboard, and a safe overclock tuner standalone firmware doesn't have. Flash straight from your browser.">
+<meta name="keywords" content="bitaxe firmware, zombieos, esp32-s3 mining, bitaxe cluster, gamma turbo, esp-miner fork, open source bitcoin miner firmware, web flasher">
 <meta name="author" content="Shae Jones Thomson">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://vault.undergroundroots.ca/zombieos.html">
@@ -41,10 +41,10 @@
       "alternateName": "ClusterAxe",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "ESP32-S3",
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "2.0.0",
       "description": "Open-source ESP32-S3 firmware that clusters multiple BitAxe miners behind one pool connection — zero duplicate work, unified dashboard, safe overclock tuner.",
       "url": "https://vault.undergroundroots.ca/zombieos.html#downloads",
-      "downloadUrl": "https://github.com/ShaeOJ/ClusterAxe/releases/tag/ZombieOS-v1.0.0",
+      "downloadUrl": "https://vault.undergroundroots.ca/zombieos.html#downloads",
       "image": "https://vault.undergroundroots.ca/assets/zombieos-logo.png",
       "author": { "@type": "Person", "name": "Shae Jones Thomson", "url": "https://github.com/ShaeOJ" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -83,7 +83,6 @@
     <a href="#hardware">Hardware</a>
     <a href="#features">Features</a>
     <a href="#downloads">Downloads</a>
-    <a class="ext" href="https://github.com/ShaeOJ/ClusterAxe">GitHub ↗</a>
   </nav>
 </header>
 
@@ -94,11 +93,11 @@
     <p class="tag">One pool connection. Every BitAxe in your fleet working as one miner.</p>
     <p class="sub">Open-source ESP32-S3 firmware — a cluster-aware fork of ESP-Miner — that turns multiple BitAxe-family solo miners into a coordinated master/slave swarm: zero duplicate work, one unified dashboard, remote tuning across the whole fleet.</p>
     <div class="cta">
-      <a class="btn primary" href="#downloads">Download — v1.0.0</a>
-      <a class="btn" href="https://github.com/ShaeOJ/ClusterAxe">Source code ↗</a>
+      <a class="btn primary" href="https://espressif.github.io/esp-launchpad/minimal-launchpad/?flashConfigURL=https://vault.undergroundroots.ca/downloads/zombieos-v2-launchpad.toml&crossDomain=true">Flash from browser ⚡</a>
+      <a class="btn" href="#downloads">Download — v2.0</a>
       <a class="btn ghost" href="#about">How it works</a>
     </div>
-    <p class="honest"><span class="badge badge-beta">v1.0.0</span>&nbsp; formerly released as ClusterAxe — firmware still reports/ships as <code>clusteraxe-*</code> for OTA compatibility, see note below.</p>
+    <p class="honest"><span class="badge badge-beta">v2.0</span>&nbsp; plug your BitAxe in over USB and flash it straight from Chrome/Edge — no installs, no esptool. Or grab a <code>.bin</code> below for manual/AxeOS flashing.</p>
   </section>
 
   <section id="about" class="band">
@@ -163,35 +162,31 @@
   </section>
 
   <section id="downloads" class="band alt">
-    <h2><span class="num">04</span> Downloads — ZombieOS v1.0.0</h2>
-    <p class="lead">Pick the file for your exact board <i>and</i> role. Full flashing steps (including esptool offsets) are in <a href="https://github.com/ShaeOJ/ClusterAxe/blob/main/FLASHING.md">FLASHING.md</a> on GitHub.</p>
+    <h2><span class="num">04</span> Downloads — ZombieOS v2.0</h2>
+    <p class="lead">Easiest option: <a href="https://espressif.github.io/esp-launchpad/minimal-launchpad/?flashConfigURL=https://vault.undergroundroots.ca/downloads/zombieos-v2-launchpad.toml&crossDomain=true">flash from your browser</a> — pick your board/role on the page that opens, plug in over USB, done. Or grab the matching <code>.bin</code> below for manual/AxeOS flashing.</p>
 
     <div class="board-grid">
       <div class="board-card">
         <h3>Gamma601</h3>
         <div class="role-dl">
-          <a class="btn primary" href="https://github.com/ShaeOJ/ClusterAxe/releases/download/ZombieOS-v1.0.0/clusteraxe-gamma601-standalone.bin">Standalone</a>
-          <a class="btn" href="https://github.com/ShaeOJ/ClusterAxe/releases/download/ZombieOS-v1.0.0/clusteraxe-gamma601-master.bin">Master</a>
-          <a class="btn" href="https://github.com/ShaeOJ/ClusterAxe/releases/download/ZombieOS-v1.0.0/clusteraxe-gamma601-slave.bin">Slave</a>
+          <a class="btn primary" href="/downloads/zombieos-gamma601-standalone.bin">Standalone</a>
+          <a class="btn" href="/downloads/zombieos-gamma601-master.bin">Master</a>
+          <a class="btn" href="/downloads/zombieos-gamma601-slave.bin">Slave</a>
         </div>
       </div>
       <div class="board-card">
         <h3>GammaTurbo (GT801)</h3>
         <div class="role-dl">
-          <a class="btn primary" href="https://github.com/ShaeOJ/ClusterAxe/releases/download/ZombieOS-v1.0.0/clusteraxe-gt801-standalone.bin">Standalone</a>
-          <a class="btn" href="https://github.com/ShaeOJ/ClusterAxe/releases/download/ZombieOS-v1.0.0/clusteraxe-gt801-master.bin">Master</a>
-          <a class="btn" href="https://github.com/ShaeOJ/ClusterAxe/releases/download/ZombieOS-v1.0.0/clusteraxe-gt801-slave.bin">Slave</a>
+          <a class="btn primary" href="/downloads/zombieos-gt801-standalone.bin">Standalone</a>
+          <a class="btn" href="/downloads/zombieos-gt801-master.bin">Master</a>
+          <a class="btn" href="/downloads/zombieos-gt801-slave.bin">Slave</a>
         </div>
       </div>
     </div>
 
-    <p class="note" style="margin-top:20px;"><b>First time flashing from stock AxeOS?</b> Rename your chosen file to <code>esp-miner.bin</code> and upload it in AxeOS → Firmware Update. There is no <code>www.bin</code> — the UI is built into the firmware itself.</p>
+    <p class="note" style="margin-top:20px;"><b>First time flashing from stock AxeOS?</b> Rename your chosen file to <code>esp-miner.bin</code> and upload it in AxeOS → Firmware Update. There is no <code>www.bin</code> — the UI is built into the firmware itself. These are full factory images (bootloader + partition table + config + app), so they also work as a complete serial flash at offset <code>0x0</code> via esptool/the browser flasher above.</p>
 
-    <div class="warn-note">
-      <b>Asset names still say "clusteraxe-"</b> — intentional, not a mistake. ZombieOS 1.0 is the rebrand of ClusterAxe; keeping the old filename prefix lets already-flashed devices update over-the-air without breaking their board-safety check. A later release will switch to <code>zombieos-…</code> names. The device itself already reports <code>ZombieOS-v1.0.0</code> on its screen, in the web UI, and at <code>/api/system/info</code>.
-    </div>
-
-    <div class="more-soon" style="margin-top:16px;">Source, build instructions, and the full release history: <a href="https://github.com/ShaeOJ/ClusterAxe">github.com/ShaeOJ/ClusterAxe</a>.</div>
+    <p class="note" style="margin-top:14px;">Checksums: <a href="/downloads/ZOMBIEOS_V2_SHA256SUMS.txt">ZOMBIEOS_V2_SHA256SUMS.txt</a>.</p>
   </section>
 
 </main>
@@ -200,7 +195,6 @@
   <div class="foot-links">
     <a href="/">Home</a>
     <a href="/thevault.html">TheVault</a>
-    <a href="https://github.com/ShaeOJ/ClusterAxe">GitHub</a>
     <a href="https://asicpool.space">ASICpool</a>
   </div>
   <p>Underground Roots Software — free, open-source tools built by <a href="https://undergroundroots.ca">undergroundroots</a>.</p>
