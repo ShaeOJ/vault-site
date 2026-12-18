@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>NerdZombieOS — Distributed BitAxe Mining Firmware</title>
+<meta name="description" content="NerdZombieOS (NerdZombie V1): ClusterAxe-integrated ESP-Miner firmware for NerdAxe and NerdQAxe++ BitAxe boards — zero duplicate work, unified dashboard, safe overclock tuner.">
+<meta name="keywords" content="bitaxe firmware, nerdzombieos, nerdaxe, nerdqaxe++, esp32-s3 mining, bitaxe cluster, esp-miner fork, open source bitcoin miner firmware">
+<meta name="author" content="Shae Jones Thomson">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://vault.undergroundroots.ca/nerdzombieos.html">
+<meta name="theme-color" content="#0d0f08">
+
+<meta property="og:site_name" content="Underground Roots Software">
+<meta property="og:title" content="NerdZombieOS — Distributed BitAxe Mining Firmware">
+<meta property="og:description" content="ClusterAxe-integrated ESP-Miner firmware for NerdAxe and NerdQAxe++ BitAxe boards. Zero duplicate work, unified dashboard, safe overclock tuner.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vault.undergroundroots.ca/nerdzombieos.html">
+<meta property="og:image" content="https://vault.undergroundroots.ca/assets/zombieos-logo.png">
+<meta property="og:image:width" content="283">
+<meta property="og:image:height" content="100">
+<meta property="og:image:alt" content="NerdZombieOS logo">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NerdZombieOS — Distributed BitAxe Mining Firmware">
+<meta name="twitter:description" content="ClusterAxe-integrated ESP-Miner firmware for NerdAxe and NerdQAxe++ BitAxe boards.">
+<meta name="twitter:image" content="https://vault.undergroundroots.ca/assets/zombieos-logo.png">
+
+<link rel="icon" type="image/x-icon" href="/assets/thevault-favicon.ico">
+<link rel="stylesheet" href="/assets/style.css?v=202611191100">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "NerdZombieOS",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "ESP32-S3",
+      "softwareVersion": "NerdZombie V1",
+      "description": "ClusterAxe-integrated ESP-Miner firmware for NerdAxe and NerdQAxe++ BitAxe boards — zero duplicate work, unified dashboard, safe overclock tuner.",
+      "url": "https://vault.undergroundroots.ca/nerdzombieos.html#downloads",
+      "downloadUrl": "https://vault.undergroundroots.ca/nerdzombieos.html#downloads",
+      "image": "https://vault.undergroundroots.ca/assets/zombieos-logo.png",
+      "author": { "@type": "Person", "name": "Shae Jones Thomson", "url": "https://github.com/ShaeOJ" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  ]
+}
+</script>
+<style>
+  .zos-hero-logo { max-width: 360px; width: 80%; height: auto; filter: drop-shadow(0 0 24px rgba(245,166,35,.35)); }
+  .board-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .board-card { background: rgba(21,26,15,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .board-card h3 { margin: 0 0 6px; color: #fff; font-size: 19px; }
+  .board-card .spec { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+  .role-dl { display: flex; flex-wrap: wrap; gap: 8px; }
+  .role-dl .btn { font-size: 12.5px; padding: 8px 12px; }
+  .badge { display: inline-block; font: 700 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+    padding: 4px 8px; border-radius: 5px; }
+  .badge-beta { color: #1a1400; background: var(--amber); }
+  .dl-sub { color: var(--muted); font-size: 11.5px; text-transform: none; letter-spacing: 0; margin: 8px 0 4px; }
+</style>
+</head>
+<body>
+<canvas id="bgfx" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="site-nav">
+  <a class="brand" href="/"><img src="/assets/thevault-logo.png" alt="" width="34" height="34"><span>UNDERGROUND ROOTS</span></a>
+  <button class="nav-toggle" id="navToggleBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/zombieos.html">ZombieOS V2</a>
+    <a href="/thevault.html">TheVault</a>
+    <a href="#about">About</a>
+    <a href="#hardware">Hardware</a>
+    <a href="#downloads">Downloads</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <img class="zos-hero-logo" src="/assets/zombieos-logo.png" alt="NerdZombieOS logo">
+    <p class="tag">One pool connection. Every BitAxe in your fleet working as one miner.</p>
+    <p class="sub">Open-source ESP32-S3 firmware — a cluster-aware fork of ESP-Miner, same ClusterAxe lineage as ZombieOS V2 — for the NerdAxe and NerdQAxe++ BitAxe boards: zero duplicate work, one unified dashboard, remote tuning across the whole fleet.</p>
+    <div class="cta">
+      <a class="btn primary" href="#downloads">Download — NerdZombie V1</a>
+      <a class="btn ghost" href="#about">How it works</a>
+    </div>
+    <p class="honest"><span class="badge badge-beta">NerdZombie V1</span>&nbsp; sibling project to <a href="/zombieos.html">ZombieOS V2</a> — same ESP-NOW cluster engine, built for the NerdAxe/NerdQAxe++ board family instead of Gamma601/GT801.</p>
+  </section>
+
+  <section id="about" class="band">
+    <h2><span class="num">01</span> What is NerdZombieOS?</h2>
+    <p class="lead">Standalone BitAxe firmware (stock ESP-Miner) is great at mining — alone. NerdZombieOS adds the layer that's missing once you have more than one.</p>
+    <div class="pillars">
+      <div class="card">
+        <div class="ico">🛰️</div>
+        <h3>One master, many slaves</h3>
+        <p>The master owns the single Stratum connection to your pool, splits work so no two devices ever hash the same range, and aggregates every slave's shares into one cluster total.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📡</div>
+        <h3>ESP-NOW wireless clustering</h3>
+        <p>No cabling required — devices discover and pair with the master automatically over ESP-NOW. Each slave reports hashrate, shares, temperature, and power back to the master's dashboard.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🧟</div>
+        <h3>Built on ESP-Miner, not from scratch</h3>
+        <p>Every single-device feature you already know still works. Clustering, the tuner, and the dashboard are layered on top — pick the standalone build if you don't need any of it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="hardware" class="band alt">
+    <h2><span class="num">02</span> Supported hardware</h2>
+    <p class="lead">Pre-built binaries exist today for two boards. <b>Never cross them</b> — different ASIC chips and voltage domains.</p>
+    <div class="board-grid">
+      <div class="board-card">
+        <h3>NerdAxe</h3>
+        <div class="spec">1× BM1366 · 5V · up to 15W</div>
+        <p>The standard single-chip NerdAxe board. Runs as standalone, master, or slave.</p>
+      </div>
+      <div class="board-card">
+        <h3>NerdQAxe++</h3>
+        <div class="spec">4× BM1370 · up to 120W</div>
+        <p>The quad-chip NerdQAxe++ board. Same three roles — standalone, master, or slave.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="downloads" class="band alt">
+    <h2><span class="num">03</span> Downloads — NerdZombieOS (NerdZombie V1)</h2>
+    <p class="lead">Pick the file for your exact board <i>and</i> role.</p>
+
+    <div class="board-grid">
+      <div class="board-card">
+        <h3>NerdAxe</h3>
+        <div class="dl-sub">First-time / serial flash (full factory image, offset 0x0)</div>
+        <div class="role-dl">
+          <a class="btn primary" href="/downloads/nerdaxe-bm1366-standalone-factory.bin">Standalone</a>
+          <a class="btn" href="/downloads/nerdaxe-bm1366-cluster-master-factory.bin">Master</a>
+          <a class="btn" href="/downloads/nerdaxe-bm1366-cluster-slave-factory.bin">Slave</a>
+        </div>
+        <div class="dl-sub">Already on this firmware? Upload via AxeOS → Firmware Update (app) + Website Update (www), separately</div>
+        <div class="role-dl">
+          <a class="btn" href="/downloads/nerdzombieos-nerdaxe-standalone-esp-miner-NerdAxe.bin">Standalone app</a>
+          <a class="btn" href="/downloads/nerdzombieos-nerdaxe-master-esp-miner-NerdAxe.bin">Master app</a>
+          <a class="btn" href="/downloads/nerdzombieos-nerdaxe-slave-esp-miner-NerdAxe.bin">Slave app</a>
+        </div>
+        <div class="role-dl">
+          <a class="btn ghost" href="/downloads/nerdzombieos-nerdaxe-standalone-www.bin">Standalone www</a>
+          <a class="btn ghost" href="/downloads/nerdzombieos-nerdaxe-master-www.bin">Master www</a>
+          <a class="btn ghost" href="/downloads/nerdzombieos-nerdaxe-slave-www.bin">Slave www</a>
+        </div>
+      </div>
+
+      <div class="board-card">
+        <h3>NerdQAxe++</h3>
+        <div class="dl-sub">First-time / serial flash (full factory image, offset 0x0)</div>
+        <div class="role-dl">
+          <a class="btn primary" href="/downloads/nerdqaxeplus2-bm1370-standalone-factory.bin">Standalone</a>
+          <a class="btn" href="/downloads/nerdqaxeplus2-bm1370-cluster-master-factory.bin">Master</a>
+          <a class="btn" href="/downloads/nerdqaxeplus2-bm1370-cluster-slave-factory.bin">Slave</a>
+        </div>
+        <div class="dl-sub">Already on this firmware? Upload via AxeOS → Firmware Update (app) + Website Update (www), separately</div>
+        <div class="role-dl">
+          <a class="btn" href="/downloads/nerdzombieos-nerdqaxeplus2-standalone-esp-miner-NerdQAxe++.bin">Standalone app</a>
+          <a class="btn" href="/downloads/nerdzombieos-nerdqaxeplus2-master-esp-miner-NerdQAxe++.bin">Master app</a>
+          <a class="btn" href="/downloads/nerdzombieos-nerdqaxeplus2-slave-esp-miner-NerdQAxe++.bin">Slave app</a>
+        </div>
+        <div class="role-dl">
+          <a class="btn ghost" href="/downloads/nerdzombieos-nerdqaxeplus2-standalone-www.bin">Standalone www</a>
+          <a class="btn ghost" href="/downloads/nerdzombieos-nerdqaxeplus2-master-www.bin">Master www</a>
+          <a class="btn ghost" href="/downloads/nerdzombieos-nerdqaxeplus2-slave-www.bin">Slave www</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:20px;"><b>First time flashing / blank board?</b> Use the primary "Standalone/Master/Slave" factory image for your board via serial (esptool) at offset <code>0x0</code> — it contains the bootloader, partition table, app, and website in one file.</p>
+    <p class="note" style="margin-top:12px;"><b>Already running this firmware?</b> Use the "app" + "www" pair instead via AxeOS's own web UI — Settings → Firmware Update for the app file, Website Update for the www file. Upload both; there's no need to rename them.</p>
+    <p class="note" style="margin-top:14px;">Checksums: <a href="/downloads/NERDZOMBIEOS_SHA256SUMS.txt">NERDZOMBIEOS_SHA256SUMS.txt</a>.</p>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-links">
+    <a href="/">Home</a>
+    <a href="/zombieos.html">ZombieOS V2</a>
+    <a href="/thevault.html">TheVault</a>
+    <a href="https://asicpool.space">ASICpool</a>
+  </div>
+  <p>Underground Roots Software — free, open-source tools built by <a href="https://undergroundroots.ca">undergroundroots</a>.</p>
+  <p class="muted" id="visitCount" style="font-size:12px; margin-top:6px;">&bull;</p>
+</footer>
+<script src="/assets/bgfx.js?v=202611191100" defer></script>
+<script src="/assets/visit-counter.js?v=202611191100" defer></script>
+<script src="/assets/nav-toggle.js?v=202611191100" defer></script>
+</body>
+</html>

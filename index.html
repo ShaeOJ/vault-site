@@ -56,7 +56,7 @@
       "@type": "ItemList",
       "itemListElement": [
         { "@type": "SoftwareApplication", "position": 1, "name": "TheVault", "url": "https://vault.undergroundroots.ca/thevault.html", "applicationCategory": "UtilitiesApplication" },
-        { "@type": "SoftwareApplication", "position": 2, "name": "ZombieOS", "url": "https://vault.undergroundroots.ca/zombieos.html", "applicationCategory": "UtilitiesApplication" },
+        { "@type": "SoftwareApplication", "position": 2, "name": "ZombieOS V2", "url": "https://vault.undergroundroots.ca/zombieos.html", "applicationCategory": "UtilitiesApplication" },
         { "@type": "SoftwareApplication", "position": 3, "name": "Anvil", "url": "https://vault.undergroundroots.ca/anvil.html", "applicationCategory": "UtilitiesApplication" }
       ]
     }
@@ -179,14 +179,29 @@
           <img class="app-logo" src="/assets/zombieos-logo.png" alt="" style="width:64px; height:auto; object-fit:contain;">
           <div>
             <div class="app-head">
-              <h3>ZombieOS <span class="muted" style="font-size:13px; font-weight:400;">(formerly ClusterAxe)</span></h3>
-              <span class="badge badge-beta">v1.0.0</span>
+              <h3>ZombieOS V2</h3>
+              <span class="badge badge-beta">V2</span>
               <span class="badge badge-plat">ESP32-S3 Firmware</span>
             </div>
             <p class="app-tagline">Open-source firmware that clusters multiple BitAxe miners behind one pool connection — zero duplicate work, unified dashboard, safe overclock tuner even standalone devices benefit from.</p>
             <div class="app-dl">
               <a class="btn primary" href="/zombieos.html">Learn more &amp; download ↗</a>
-              <a class="btn ghost" href="https://github.com/ShaeOJ/ClusterAxe">Source code ↗</a>
+              <a class="btn ghost" href="/flash.html">Flash from browser ⚡</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <img class="app-logo" src="/assets/zombieos-logo.png" alt="" style="width:64px; height:auto; object-fit:contain;">
+          <div>
+            <div class="app-head">
+              <h3>NerdZombieOS</h3>
+              <span class="badge badge-beta">NerdZombie V1</span>
+              <span class="badge badge-plat">ESP32-S3 Firmware</span>
+            </div>
+            <p class="app-tagline">ClusterAxe-integrated ESP-Miner fork for NerdAxe (BM1366) and NerdQAxe++ (BM1370) boards — standalone, cluster master, or cluster slave, same ESP-NOW clustering as ZombieOS V2.</p>
+            <div class="app-dl">
+              <a class="btn primary" href="/nerdzombieos.html">Learn more &amp; download ↗</a>
             </div>
           </div>
         </div>
@@ -225,15 +240,25 @@
         <h3>Linux ARM64</h3>
         <p>Raspberry Pi and similar SBCs.</p>
       </a>
-      <a class="quick-dl" href="https://github.com/ShaeOJ/ClusterAxe/releases/download/ZombieOS-v1.0.0/clusteraxe-gamma601-standalone.bin">
-        <div class="qd-app">ZombieOS · v1.0.0</div>
+      <a class="quick-dl" href="/downloads/zombieos-gamma601-standalone.bin">
+        <div class="qd-app">ZombieOS V2</div>
         <h3>Gamma601 Standalone</h3>
         <p>Single BM1370 BitAxe, running solo.</p>
       </a>
-      <a class="quick-dl" href="https://github.com/ShaeOJ/ClusterAxe/releases/download/ZombieOS-v1.0.0/clusteraxe-gt801-standalone.bin">
-        <div class="qd-app">ZombieOS · v1.0.0</div>
+      <a class="quick-dl" href="/downloads/zombieos-gt801-standalone.bin">
+        <div class="qd-app">ZombieOS V2</div>
         <h3>GammaTurbo (GT801) Standalone</h3>
         <p>Dual-chip BitAxe board, running solo.</p>
+      </a>
+      <a class="quick-dl" href="/downloads/nerdaxe-bm1366-standalone-factory.bin">
+        <div class="qd-app">NerdZombieOS · NerdZombie V1</div>
+        <h3>NerdAxe Standalone</h3>
+        <p>Single BM1366 BitAxe, running solo.</p>
+      </a>
+      <a class="quick-dl" href="/downloads/nerdqaxeplus2-bm1370-standalone-factory.bin">
+        <div class="qd-app">NerdZombieOS · NerdZombie V1</div>
+        <h3>NerdQAxe++ Standalone</h3>
+        <p>Quad-chip BitAxe board, running solo.</p>
       </a>
       <a class="quick-dl" href="/downloads/Anvil-v1.0.0-windows-amd64.zip">
         <div class="qd-app">Anvil · v1.0.0</div>
@@ -241,7 +266,7 @@
         <p>Multi-algo CPU/GPU miner + web panel.</p>
       </a>
     </div>
-    <p class="note" style="margin-top:20px;">Need a different platform, role (master/slave), or portable build? Every option — plus SHA-256 checksums — is on each project's own page: <a href="/thevault.html">TheVault ↗</a> · <a href="/zombieos.html">ZombieOS ↗</a> · <a href="/anvil.html">Anvil ↗</a>.</p>
+    <p class="note" style="margin-top:20px;">Need a different platform, role (master/slave), or portable build? Every option — plus SHA-256 checksums — is on each project's own page: <a href="/thevault.html">TheVault ↗</a> · <a href="/zombieos.html">ZombieOS V2 ↗</a> · <a href="/nerdzombieos.html">NerdZombieOS ↗</a> · <a href="/anvil.html">Anvil ↗</a>.</p>
   </section>
 
 </main>

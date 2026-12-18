@@ -4,3 +4,6 @@ downloads/*.tar.gz
 downloads/TheVault-v*-linux-*
 downloads/TheVault-v*-headless-*
 downloads/zombieos-*.bin
+downloads/nerdzombieos-*.bin
+downloads/nerdaxe-*.bin
+downloads/nerdqaxeplus2-*.bin
