@@ -30,9 +30,11 @@
   .flash-roles { display: flex; flex-direction: column; gap: 10px; }
   .flash-role { display: flex; align-items: center; justify-content: space-between; gap: 12px;
     background: rgba(0,0,0,.25); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .flash-role.is-active { border-color: var(--amber); }
   .flash-role .name { font: 700 13px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: #fff; }
   .flash-role .desc { color: var(--muted); font-size: 12px; margin-top: 2px; }
   .flash-role .btn { font-size: 12.5px; padding: 8px 14px; white-space: nowrap; }
+  .flash-role .btn:disabled { opacity: .4; cursor: not-allowed; }
   .req-note { margin: 22px 0; color: var(--muted); font-size: 13.5px; background: rgba(255,255,255,.03);
     border-left: 3px solid var(--amber); border-radius: 6px; padding: 14px 16px; }
   .req-note b { color: var(--amber); }
@@ -40,6 +42,21 @@
     border-left: 3px solid #ff8d6b; border-radius: 6px; padding: 14px 16px; }
   .warn-note b { color: #ff8d6b; }
   #browserGate { display: none; }
+
+  #flashPanel { display: none; margin-top: 24px; background: rgba(21,26,15,.9); -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  #flashPanel.is-open { display: block; }
+  #flashPanel h3 { margin: 0 0 14px; color: #fff; font-size: 18px; }
+  #flashPanel .flash-label { color: var(--amber); font: 700 13px var(--mono); }
+  .flash-progress-track { height: 10px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; margin: 14px 0; }
+  .flash-progress-bar { height: 100%; width: 0%; background: var(--amber); transition: width .15s linear; }
+  #flashLog { background: #000; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px;
+    font: 12px/1.5 var(--mono); color: #9dff9d; height: 220px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; }
+  #flashLog .err { color: #ff8d6b; }
+  .flash-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .flash-status { font: 700 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; margin-left: 10px; }
+  .flash-status.ok { color: #7CFC00; }
+  .flash-status.err { color: #ff8d6b; }
 </style>
 </head>
 <body>
@@ -80,18 +97,15 @@
         <div class="flash-roles">
           <div class="flash-role">
             <div><div class="name">Standalone</div><div class="desc">Connects to a pool directly</div></div>
-            <a class="btn primary" target="_blank" rel="noopener"
-               href="https://espressif.github.io/esp-launchpad/minimal-launchpad/?flashConfigURL=https://vault.undergroundroots.ca/downloads/zombieos-v2-gamma601-standalone-launchpad.toml&crossDomain=true">Connect ⚡</a>
+            <button class="btn primary flash-btn" data-bin="/downloads/zombieos-gamma601-standalone.bin" data-label="Gamma601 — Standalone">Connect ⚡</button>
           </div>
           <div class="flash-role">
             <div><div class="name">Cluster Master</div><div class="desc">Owns the pool connection, feeds slaves</div></div>
-            <a class="btn" target="_blank" rel="noopener"
-               href="https://espressif.github.io/esp-launchpad/minimal-launchpad/?flashConfigURL=https://vault.undergroundroots.ca/downloads/zombieos-v2-gamma601-master-launchpad.toml&crossDomain=true">Connect ⚡</a>
+            <button class="btn flash-btn" data-bin="/downloads/zombieos-gamma601-master.bin" data-label="Gamma601 — Cluster Master">Connect ⚡</button>
           </div>
           <div class="flash-role">
             <div><div class="name">Cluster Slave</div><div class="desc">Takes work from a master over ESP-NOW</div></div>
-            <a class="btn" target="_blank" rel="noopener"
-               href="https://espressif.github.io/esp-launchpad/minimal-launchpad/?flashConfigURL=https://vault.undergroundroots.ca/downloads/zombieos-v2-gamma601-slave-launchpad.toml&crossDomain=true">Connect ⚡</a>
+            <button class="btn flash-btn" data-bin="/downloads/zombieos-gamma601-slave.bin" data-label="Gamma601 — Cluster Slave">Connect ⚡</button>
           </div>
         </div>
       </div>
@@ -102,20 +116,27 @@
         <div class="flash-roles">
           <div class="flash-role">
             <div><div class="name">Standalone</div><div class="desc">Connects to a pool directly</div></div>
-            <a class="btn primary" target="_blank" rel="noopener"
-               href="https://espressif.github.io/esp-launchpad/minimal-launchpad/?flashConfigURL=https://vault.undergroundroots.ca/downloads/zombieos-v2-gt801-standalone-launchpad.toml&crossDomain=true">Connect ⚡</a>
+            <button class="btn primary flash-btn" data-bin="/downloads/zombieos-gt801-standalone.bin" data-label="GT801 — Standalone">Connect ⚡</button>
           </div>
           <div class="flash-role">
             <div><div class="name">Cluster Master</div><div class="desc">Owns the pool connection, feeds slaves</div></div>
-            <a class="btn" target="_blank" rel="noopener"
-               href="https://espressif.github.io/esp-launchpad/minimal-launchpad/?flashConfigURL=https://vault.undergroundroots.ca/downloads/zombieos-v2-gt801-master-launchpad.toml&crossDomain=true">Connect ⚡</a>
+            <button class="btn flash-btn" data-bin="/downloads/zombieos-gt801-master.bin" data-label="GT801 — Cluster Master">Connect ⚡</button>
           </div>
           <div class="flash-role">
             <div><div class="name">Cluster Slave</div><div class="desc">Takes work from a master over ESP-NOW</div></div>
-            <a class="btn" target="_blank" rel="noopener"
-               href="https://espressif.github.io/esp-launchpad/minimal-launchpad/?flashConfigURL=https://vault.undergroundroots.ca/downloads/zombieos-v2-gt801-slave-launchpad.toml&crossDomain=true">Connect ⚡</a>
+            <button class="btn flash-btn" data-bin="/downloads/zombieos-gt801-slave.bin" data-label="GT801 — Cluster Slave">Connect ⚡</button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div id="flashPanel">
+      <h3>Flashing: <span class="flash-label" id="flashPanelLabel"></span><span class="flash-status" id="flashStatus"></span></h3>
+      <div class="flash-progress-track"><div class="flash-progress-bar" id="flashProgressBar"></div></div>
+      <div id="flashLog"></div>
+      <div class="flash-actions">
+        <button class="btn primary" id="flashStartBtn">Select port &amp; start</button>
+        <button class="btn ghost" id="flashCloseBtn">Close</button>
       </div>
     </div>
 
@@ -134,10 +155,133 @@
   <p>Underground Roots Software — free, open-source tools built by <a href="https://undergroundroots.ca">undergroundroots</a>.</p>
   <p class="muted" id="visitCount" style="font-size:12px; margin-top:6px;">&bull;</p>
 </footer>
-<script>
-  if (!('serial' in navigator)) {
+
+<script type="module">
+  import { ESPLoader, Transport } from "https://unpkg.com/esptool-js@0.7.1/bundle.js";
+
+  const hasSerial = 'serial' in navigator;
+  if (!hasSerial) {
     document.getElementById('browserGate').style.display = 'block';
+    document.querySelectorAll('.flash-btn').forEach(b => b.disabled = true);
   }
+
+  const panel = document.getElementById('flashPanel');
+  const panelLabel = document.getElementById('flashPanelLabel');
+  const statusEl = document.getElementById('flashStatus');
+  const logEl = document.getElementById('flashLog');
+  const barEl = document.getElementById('flashProgressBar');
+  const startBtn = document.getElementById('flashStartBtn');
+  const closeBtn = document.getElementById('flashCloseBtn');
+
+  let currentBinUrl = null;
+  let activeRoleEl = null;
+  let transport = null;
+  let busy = false;
+
+  const terminal = {
+    clean: () => { logEl.textContent = ''; },
+    write: (s) => { logEl.textContent += s; logEl.scrollTop = logEl.scrollHeight; },
+    writeLine: (s) => { logEl.textContent += s + '\n'; logEl.scrollTop = logEl.scrollHeight; },
+  };
+
+  function logErr(s) {
+    const span = document.createElement('span');
+    span.className = 'err';
+    span.textContent = s + '\n';
+    logEl.appendChild(span);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function setStatus(text, cls) {
+    statusEl.textContent = text ? ' — ' + text : '';
+    statusEl.className = 'flash-status' + (cls ? ' ' + cls : '');
+  }
+
+  function openPanelFor(btn) {
+    if (busy) return;
+    currentBinUrl = btn.dataset.bin;
+    panelLabel.textContent = btn.dataset.label;
+    logEl.textContent = '';
+    barEl.style.width = '0%';
+    setStatus('');
+    startBtn.disabled = false;
+    startBtn.textContent = 'Select port & start';
+    panel.classList.add('is-open');
+    if (activeRoleEl) activeRoleEl.classList.remove('is-active');
+    activeRoleEl = btn.closest('.flash-role');
+    if (activeRoleEl) activeRoleEl.classList.add('is-active');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  document.querySelectorAll('.flash-btn').forEach(btn => {
+    btn.addEventListener('click', () => openPanelFor(btn));
+  });
+
+  closeBtn.addEventListener('click', async () => {
+    if (busy) return;
+    if (transport) { try { await transport.disconnect(); } catch {} transport = null; }
+    panel.classList.remove('is-open');
+    if (activeRoleEl) activeRoleEl.classList.remove('is-active');
+    activeRoleEl = null;
+  });
+
+  startBtn.addEventListener('click', async () => {
+    if (busy || !currentBinUrl) return;
+    busy = true;
+    document.querySelectorAll('.flash-btn').forEach(b => b.disabled = true);
+    startBtn.disabled = true;
+    setStatus('');
+    try {
+      terminal.writeLine('Requesting serial port…');
+      const port = await navigator.serial.requestPort();
+      transport = new Transport(port, true);
+
+      const loader = new ESPLoader({ transport, baudrate: 921600, terminal });
+
+      terminal.writeLine('Connecting to chip…');
+      const chipName = await loader.main();
+      terminal.writeLine(`Connected: ${chipName}`);
+
+      terminal.writeLine(`Downloading firmware (${currentBinUrl})…`);
+      const resp = await fetch(currentBinUrl);
+      if (!resp.ok) throw new Error(`Firmware download failed: HTTP ${resp.status}`);
+      const buf = await resp.arrayBuffer();
+      const data = new Uint8Array(buf);
+      terminal.writeLine(`Got ${(data.length / 1024 / 1024).toFixed(1)} MB. Writing to flash — do not unplug the device…`);
+
+      await loader.writeFlash({
+        fileArray: [{ data, address: 0x0 }],
+        flashMode: 'dio',
+        flashFreq: '80m',
+        flashSize: '16MB',
+        eraseAll: false,
+        compress: true,
+        reportProgress: (fileIndex, written, total) => {
+          const pct = total ? Math.round((written / total) * 100) : 0;
+          barEl.style.width = pct + '%';
+        },
+      });
+
+      terminal.writeLine('Flash complete. Rebooting device…');
+      await loader.after('hard_reset');
+      await transport.disconnect();
+      transport = null;
+
+      setStatus('Done', 'ok');
+      startBtn.textContent = 'Flash again';
+      terminal.writeLine('Done. The device is rebooting into ZombieOS now.');
+    } catch (e) {
+      console.error(e);
+      logErr('Error: ' + (e && e.message ? e.message : String(e)));
+      setStatus('Failed', 'err');
+      startBtn.textContent = 'Retry';
+      if (transport) { try { await transport.disconnect(); } catch {} transport = null; }
+    } finally {
+      busy = false;
+      document.querySelectorAll('.flash-btn').forEach(b => b.disabled = !hasSerial);
+      startBtn.disabled = false;
+    }
+  });
 </script>
 <script src="/assets/bgfx.js?v=202611191100" defer></script>
 <script src="/assets/visit-counter.js?v=202611191100" defer></script>
