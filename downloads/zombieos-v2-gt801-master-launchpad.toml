@@ -1,0 +1,10 @@
+esp_toml_version = 1.0
+multipart = true
+chip = "esp32s3"
+supported_apps = ["GT801 - Cluster Master"]
+
+["GT801 - Cluster Master"]
+console_baudrate = 115200
+readme.text = "https://vault.undergroundroots.ca/zombieos-v2-launchpad-readme.md"
+image.esp32s3.parts = ["https://vault.undergroundroots.ca/downloads/zombieos-gt801-master.bin"]
+image.esp32s3.addresses = ["0x0"]
