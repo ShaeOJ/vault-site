@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>ZombieOS Web Flasher — Flash your BitAxe from the browser</title>
-<meta name="description" content="Flash ZombieOS v2 straight to your BitAxe from Chrome or Edge — no installs, no esptool. Pick your board and role, connect over USB, and go.">
+<title>ZombieOS V2 Web Flasher — Flash your BitAxe from the browser</title>
+<meta name="description" content="Flash ZombieOS V2 straight to your BitAxe from Chrome or Edge — no installs, no esptool. Pick your board and role, connect over USB, and go.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://vault.undergroundroots.ca/flash.html">
 <meta name="theme-color" content="#0d0f08">
 
 <meta property="og:site_name" content="Underground Roots Software">
-<meta property="og:title" content="ZombieOS Web Flasher">
-<meta property="og:description" content="Flash ZombieOS v2 straight to your BitAxe from Chrome or Edge — no installs, no esptool.">
+<meta property="og:title" content="ZombieOS V2 Web Flasher">
+<meta property="og:description" content="Flash ZombieOS V2 straight to your BitAxe from Chrome or Edge — no installs, no esptool.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vault.undergroundroots.ca/flash.html">
 <meta property="og:image" content="https://vault.undergroundroots.ca/assets/zombieos-logo.png">
@@ -77,7 +77,7 @@
 
   <section class="hero">
     <img class="zos-hero-logo" src="/assets/zombieos-logo.png" alt="ZombieOS logo">
-    <p class="tag">Flash ZombieOS straight from your browser.</p>
+    <p class="tag">Flash ZombieOS V2 straight from your browser.</p>
     <p class="sub">No installs, no esptool, no command line. Pick your board and role below, plug your BitAxe in over USB, and hit connect.</p>
   </section>
 
@@ -269,7 +269,7 @@
 
       setStatus('Done', 'ok');
       startBtn.textContent = 'Flash again';
-      terminal.writeLine('Done. The device is rebooting into ZombieOS now.');
+      terminal.writeLine('Done. The device is rebooting into ZombieOS V2 now.');
     } catch (e) {
       console.error(e);
       logErr('Error: ' + (e && e.message ? e.message : String(e)));
