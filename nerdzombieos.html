@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>NerdZombieOS — Distributed BitAxe Mining Firmware</title>
-<meta name="description" content="NerdZombieOS (NerdZombie V1): ClusterAxe-integrated ESP-Miner firmware for NerdAxe and NerdQAxe++ BitAxe boards — zero duplicate work, unified dashboard, safe overclock tuner.">
+<meta name="description" content="NerdZombieOS (NerdZombie V1): ClusterAxe-integrated ESP-Miner firmware for NerdAxe and NerdQAxe++ BitAxe boards — zero duplicate work, unified cluster dashboard.">
 <meta name="keywords" content="bitaxe firmware, nerdzombieos, nerdaxe, nerdqaxe++, esp32-s3 mining, bitaxe cluster, esp-miner fork, open source bitcoin miner firmware">
 <meta name="author" content="Shae Jones Thomson">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -14,7 +14,7 @@
 
 <meta property="og:site_name" content="Underground Roots Software">
 <meta property="og:title" content="NerdZombieOS — Distributed BitAxe Mining Firmware">
-<meta property="og:description" content="ClusterAxe-integrated ESP-Miner firmware for NerdAxe and NerdQAxe++ BitAxe boards. Zero duplicate work, unified dashboard, safe overclock tuner.">
+<meta property="og:description" content="ClusterAxe-integrated ESP-Miner firmware for NerdAxe and NerdQAxe++ BitAxe boards. Zero duplicate work, unified cluster dashboard.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vault.undergroundroots.ca/nerdzombieos.html">
 <meta property="og:image" content="https://vault.undergroundroots.ca/assets/zombieos-logo.png">
@@ -41,7 +41,7 @@
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "ESP32-S3",
       "softwareVersion": "NerdZombie V1",
-      "description": "ClusterAxe-integrated ESP-Miner firmware for NerdAxe and NerdQAxe++ BitAxe boards — zero duplicate work, unified dashboard, safe overclock tuner.",
+      "description": "ClusterAxe-integrated ESP-Miner firmware for NerdAxe and NerdQAxe++ BitAxe boards — zero duplicate work, unified cluster dashboard.",
       "url": "https://vault.undergroundroots.ca/nerdzombieos.html#downloads",
       "downloadUrl": "https://vault.undergroundroots.ca/nerdzombieos.html#downloads",
       "image": "https://vault.undergroundroots.ca/assets/zombieos-logo.png",
@@ -113,7 +113,7 @@
       <div class="card">
         <div class="ico">🧟</div>
         <h3>Built on ESP-Miner, not from scratch</h3>
-        <p>Every single-device feature you already know still works. Clustering, the tuner, and the dashboard are layered on top — pick the standalone build if you don't need any of it.</p>
+        <p>Every single-device feature you already know still works — clustering is layered on top. Pick the standalone build if you don't need it at all.</p>
       </div>
     </div>
   </section>
@@ -133,6 +133,7 @@
         <p>The quad-chip NerdQAxe++ board. Same three roles — standalone, master, or slave.</p>
       </div>
     </div>
+    <p class="note" style="margin-top:20px;"><b>Not yet ported from ZombieOS V2:</b> the board-aware overclock tuner/benchmark and the cluster safety watchdog (auto-throttle on over-temp/under-voltage) aren't in NerdZombieOS yet. Clustering, dashboards, and remote tuning work as described below — just tune frequency/voltage by hand for now, and keep an eye on temps yourself.</p>
   </section>
 
   <section id="downloads" class="band alt">
