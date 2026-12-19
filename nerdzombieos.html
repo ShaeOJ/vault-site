@@ -133,7 +133,7 @@
         <p>The quad-chip NerdQAxe++ board. Same three roles — standalone, master, or slave.</p>
       </div>
     </div>
-    <p class="note" style="margin-top:20px;"><b>Known gap:</b> the overclock Tuner/benchmark and the cluster safety Watchdog (auto-throttle on over-temp/under-voltage) are both in NerdZombieOS now — but neither is chip-count-aware yet. On the quad-chip NerdQAxe++, that stock single-chip-tuned job interval can starve the extra ASICs of fresh work faster than it's replenished; keep an eye on self-reported vs. pool-credited hashrate on that board specifically until this is addressed.</p>
+    <p class="note" style="margin-top:20px;">Includes the overclock Tuner/benchmark, the cluster safety Watchdog (auto-throttle on over-temp/under-voltage), and chip-count-aware Auto-Timing — the quad-chip NerdQAxe++'s ASIC job interval now self-calibrates instead of running the same fixed interval as a 1-chip board. Auto-Timing lives on the Tuner page.</p>
   </section>
 
   <section id="downloads" class="band alt">
