@@ -133,7 +133,7 @@
         <p>The quad-chip NerdQAxe++ board. Same three roles — standalone, master, or slave.</p>
       </div>
     </div>
-    <p class="note" style="margin-top:20px;"><b>Not yet ported from ZombieOS V2:</b> the board-aware overclock tuner/benchmark and the cluster safety watchdog (auto-throttle on over-temp/under-voltage) aren't in NerdZombieOS yet. Clustering, dashboards, and remote tuning work as described below — just tune frequency/voltage by hand for now, and keep an eye on temps yourself.</p>
+    <p class="note" style="margin-top:20px;"><b>Known gap:</b> the overclock Tuner/benchmark and the cluster safety Watchdog (auto-throttle on over-temp/under-voltage) are both in NerdZombieOS now — but neither is chip-count-aware yet. On the quad-chip NerdQAxe++, that stock single-chip-tuned job interval can starve the extra ASICs of fresh work faster than it's replenished; keep an eye on self-reported vs. pool-credited hashrate on that board specifically until this is addressed.</p>
   </section>
 
   <section id="downloads" class="band alt">
