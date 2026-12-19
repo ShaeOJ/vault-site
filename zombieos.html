@@ -162,8 +162,8 @@
   </section>
 
   <section id="downloads" class="band alt">
-    <h2><span class="num">04</span> Downloads — ZombieOS V2</h2>
-    <p class="lead">Easiest option: <a href="/flash.html">flash from your browser</a> — pick your board and role, plug in over USB, done. Or grab the matching <code>.bin</code> below for manual/AxeOS flashing.</p>
+    <h2><span class="num">04</span> Downloads — ZombieOS V2.0.1</h2>
+    <p class="lead">Easiest option: <a href="/flash.html">flash from your browser</a> — pick your board and role, plug in over USB, done. Or grab the matching <code>.bin</code> below for manual/esptool flashing.</p>
 
     <div class="board-grid">
       <div class="board-card">
@@ -184,7 +184,7 @@
       </div>
     </div>
 
-    <p class="note" style="margin-top:20px;"><b>First time flashing from stock AxeOS?</b> Rename your chosen file to <code>esp-miner.bin</code> and upload it in AxeOS → Firmware Update. There is no <code>www.bin</code> — the UI is built into the firmware itself. These are full factory images (bootloader + partition table + config + app), so they also work as a complete serial flash at offset <code>0x0</code> via esptool/the browser flasher above.</p>
+    <p class="note" style="margin-top:20px;">These are full factory images (bootloader + partition table + config + app) — flash them whole at offset <code>0x0</code> via esptool or the browser flasher above. <b>Don't upload one of these through AxeOS's own Firmware Update page</b> — that OTA path only accepts the app-only binary and will fail partway through on a full image this size. There is no separate <code>www.bin</code> — the UI is built into the firmware itself.</p>
 
     <p class="note" style="margin-top:14px;">Checksums: <a href="/downloads/ZOMBIEOS_V2_SHA256SUMS.txt">ZOMBIEOS_V2_SHA256SUMS.txt</a>.</p>
   </section>
