@@ -14,9 +14,27 @@
   </url>
   <url>
     <loc>https://vault.undergroundroots.ca/zombieos.html</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vault.undergroundroots.ca/flash.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vault.undergroundroots.ca/nerdzombieos.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vault.undergroundroots.ca/nerdflash.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://vault.undergroundroots.ca/anvil.html</loc>
