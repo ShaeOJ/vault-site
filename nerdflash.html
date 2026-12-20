@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>NerdZombieOS Web Flasher — Flash your NerdAxe/NerdQAxe++ from the browser</title>
+<meta name="description" content="Flash NerdZombieOS straight to your NerdAxe or NerdQAxe++ from Chrome or Edge — no installs, no esptool. Pick your board and role, connect over USB, and go.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://vault.undergroundroots.ca/nerdflash.html">
+<meta name="theme-color" content="#0d0f08">
+
+<meta property="og:site_name" content="Underground Roots Software">
+<meta property="og:title" content="NerdZombieOS Web Flasher">
+<meta property="og:description" content="Flash NerdZombieOS straight to your NerdAxe or NerdQAxe++ from Chrome or Edge — no installs, no esptool.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vault.undergroundroots.ca/nerdflash.html">
+<meta property="og:image" content="https://vault.undergroundroots.ca/assets/zombieos-logo.png">
+
+<link rel="icon" type="image/x-icon" href="/assets/thevault-favicon.ico">
+<link rel="stylesheet" href="/assets/style.css?v=202611191100">
+
+<style>
+  .zos-hero-logo { max-width: 280px; width: 70%; height: auto; filter: drop-shadow(0 0 24px rgba(245,166,35,.35)); }
+  .flash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 24px; }
+  .flash-card { background: rgba(21,26,15,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .flash-card h3 { margin: 0 0 4px; color: #fff; font-size: 20px; }
+  .flash-card .spec { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+  .flash-roles { display: flex; flex-direction: column; gap: 10px; }
+  .flash-role { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: rgba(0,0,0,.25); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .flash-role.is-active { border-color: var(--amber); }
+  .flash-role .name { font: 700 13px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: #fff; }
+  .flash-role .desc { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .flash-role .btn { font-size: 12.5px; padding: 8px 14px; white-space: nowrap; }
+  .flash-role .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .req-note { margin: 22px 0; color: var(--muted); font-size: 13.5px; background: rgba(255,255,255,.03);
+    border-left: 3px solid var(--amber); border-radius: 6px; padding: 14px 16px; }
+  .req-note b { color: var(--amber); }
+  .warn-note { margin-top: 26px; color: #ffd0bf; font-size: 14px; background: rgba(255,141,107,.08);
+    border-left: 3px solid #ff8d6b; border-radius: 6px; padding: 14px 16px; }
+  .warn-note b { color: #ff8d6b; }
+  #browserGate { display: none; }
+
+  #flashPanel { display: none; margin-top: 24px; background: rgba(21,26,15,.9); -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  #flashPanel.is-open { display: block; }
+  #flashPanel h3 { margin: 0 0 14px; color: #fff; font-size: 18px; }
+  #flashPanel .flash-label { color: var(--amber); font: 700 13px var(--mono); }
+  .flash-progress-track { height: 10px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; margin: 14px 0; }
+  .flash-progress-bar { height: 100%; width: 0%; background: var(--amber); transition: width .15s linear; }
+  #flashLog { background: #000; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px;
+    font: 12px/1.5 var(--mono); color: #9dff9d; height: 220px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; }
+  #flashLog .err { color: #ff8d6b; }
+  .flash-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .flash-status { font: 700 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; margin-left: 10px; }
+  .flash-status.ok { color: #7CFC00; }
+  .flash-status.err { color: #ff8d6b; }
+</style>
+</head>
+<body>
+<canvas id="bgfx" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="site-nav">
+  <a class="brand" href="/"><img src="/assets/thevault-logo.png" alt="" width="34" height="34"><span>UNDERGROUND ROOTS</span></a>
+  <button class="nav-toggle" id="navToggleBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/nerdzombieos.html">NerdZombieOS</a>
+    <a href="/zombieos.html">ZombieOS V2</a>
+    <a href="/thevault.html">TheVault</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <img class="zos-hero-logo" src="/assets/zombieos-logo.png" alt="NerdZombieOS logo">
+    <p class="tag">Flash NerdZombieOS straight from your browser.</p>
+    <p class="sub">No installs, no esptool, no command line. Pick your board and role below, plug your NerdAxe or NerdQAxe++ in over USB, and hit connect.</p>
+  </section>
+
+  <section class="band">
+    <div id="browserGate" class="warn-note">
+      <b>Your browser can't do this.</b> The in-browser flasher needs Web Serial support — use desktop <b>Chrome</b> or <b>Edge</b>. On mobile, or in Firefox/Safari, grab a <code>.bin</code> from the <a href="/nerdzombieos.html#downloads">downloads page</a> instead.
+    </div>
+
+    <div class="req-note">
+      <b>Before you connect:</b> this writes a full factory image — it erases everything currently on the device. Match the board <i>and</i> role exactly. <b>Never put a NerdQAxe++ image on a NerdAxe (or vice versa)</b> — different ASIC chips and voltage domains.
+    </div>
+
+    <div class="flash-grid">
+      <div class="flash-card">
+        <h3>NerdAxe</h3>
+        <div class="spec">1× BM1366 · 5V · up to 15W</div>
+        <div class="flash-roles">
+          <div class="flash-role">
+            <div><div class="name">Standalone</div><div class="desc">Connects to a pool directly</div></div>
+            <button class="btn primary flash-btn" data-bin="/downloads/nerdaxe-bm1366-standalone-factory.bin" data-label="NerdAxe — Standalone">Connect ⚡</button>
+          </div>
+          <div class="flash-role">
+            <div><div class="name">Cluster Master</div><div class="desc">Owns the pool connection, feeds slaves</div></div>
+            <button class="btn flash-btn" data-bin="/downloads/nerdaxe-bm1366-cluster-master-factory.bin" data-label="NerdAxe — Cluster Master">Connect ⚡</button>
+          </div>
+          <div class="flash-role">
+            <div><div class="name">Cluster Slave</div><div class="desc">Takes work from a master over ESP-NOW</div></div>
+            <button class="btn flash-btn" data-bin="/downloads/nerdaxe-bm1366-cluster-slave-factory.bin" data-label="NerdAxe — Cluster Slave">Connect ⚡</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flash-card">
+        <h3>NerdQAxe++</h3>
+        <div class="spec">4× BM1370 · up to 120W</div>
+        <div class="flash-roles">
+          <div class="flash-role">
+            <div><div class="name">Standalone</div><div class="desc">Connects to a pool directly</div></div>
+            <button class="btn primary flash-btn" data-bin="/downloads/nerdqaxeplus2-bm1370-standalone-factory.bin" data-label="NerdQAxe++ — Standalone">Connect ⚡</button>
+          </div>
+          <div class="flash-role">
+            <div><div class="name">Cluster Master</div><div class="desc">Owns the pool connection, feeds slaves</div></div>
+            <button class="btn flash-btn" data-bin="/downloads/nerdqaxeplus2-bm1370-cluster-master-factory.bin" data-label="NerdQAxe++ — Cluster Master">Connect ⚡</button>
+          </div>
+          <div class="flash-role">
+            <div><div class="name">Cluster Slave</div><div class="desc">Takes work from a master over ESP-NOW</div></div>
+            <button class="btn flash-btn" data-bin="/downloads/nerdqaxeplus2-bm1370-cluster-slave-factory.bin" data-label="NerdQAxe++ — Cluster Slave">Connect ⚡</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="flashPanel">
+      <h3>Flashing: <span class="flash-label" id="flashPanelLabel"></span><span class="flash-status" id="flashStatus"></span></h3>
+      <div class="flash-progress-track"><div class="flash-progress-bar" id="flashProgressBar"></div></div>
+      <div id="flashLog"></div>
+      <div class="flash-actions">
+        <button class="btn primary" id="flashStartBtn">Select port &amp; start</button>
+        <button class="btn ghost" id="flashCloseBtn">Close</button>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:22px;">Already running NerdZombieOS and just want to update? Use AxeOS's own Firmware Update (app) + Website Update (www) pages instead — see the <a href="/nerdzombieos.html#downloads">full downloads page</a> for those files, direct <code>.bin</code> links, and checksums.</p>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-links">
+    <a href="/">Home</a>
+    <a href="/nerdzombieos.html">NerdZombieOS</a>
+    <a href="/zombieos.html">ZombieOS V2</a>
+    <a href="/thevault.html">TheVault</a>
+    <a href="https://asicpool.space">ASICpool</a>
+  </div>
+  <p>Underground Roots Software — free, open-source tools built by <a href="https://undergroundroots.ca">undergroundroots</a>.</p>
+  <p class="muted" id="visitCount" style="font-size:12px; margin-top:6px;">&bull;</p>
+</footer>
+
+<script type="module">
+  import { ESPLoader, Transport } from "https://unpkg.com/esptool-js@0.7.1/bundle.js";
+
+  const hasSerial = 'serial' in navigator;
+  if (!hasSerial) {
+    document.getElementById('browserGate').style.display = 'block';
+    document.querySelectorAll('.flash-btn').forEach(b => b.disabled = true);
+  }
+
+  const panel = document.getElementById('flashPanel');
+  const panelLabel = document.getElementById('flashPanelLabel');
+  const statusEl = document.getElementById('flashStatus');
+  const logEl = document.getElementById('flashLog');
+  const barEl = document.getElementById('flashProgressBar');
+  const startBtn = document.getElementById('flashStartBtn');
+  const closeBtn = document.getElementById('flashCloseBtn');
+
+  let currentBinUrl = null;
+  let activeRoleEl = null;
+  let transport = null;
+  let busy = false;
+
+  const terminal = {
+    clean: () => { logEl.textContent = ''; },
+    write: (s) => { logEl.textContent += s; logEl.scrollTop = logEl.scrollHeight; },
+    writeLine: (s) => { logEl.textContent += s + '\n'; logEl.scrollTop = logEl.scrollHeight; },
+  };
+
+  function logErr(s) {
+    const span = document.createElement('span');
+    span.className = 'err';
+    span.textContent = s + '\n';
+    logEl.appendChild(span);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function setStatus(text, cls) {
+    statusEl.textContent = text ? ' — ' + text : '';
+    statusEl.className = 'flash-status' + (cls ? ' ' + cls : '');
+  }
+
+  function openPanelFor(btn) {
+    if (busy) return;
+    currentBinUrl = btn.dataset.bin;
+    panelLabel.textContent = btn.dataset.label;
+    logEl.textContent = '';
+    barEl.style.width = '0%';
+    setStatus('');
+    startBtn.disabled = false;
+    startBtn.textContent = 'Select port & start';
+    panel.classList.add('is-open');
+    if (activeRoleEl) activeRoleEl.classList.remove('is-active');
+    activeRoleEl = btn.closest('.flash-role');
+    if (activeRoleEl) activeRoleEl.classList.add('is-active');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  document.querySelectorAll('.flash-btn').forEach(btn => {
+    btn.addEventListener('click', () => openPanelFor(btn));
+  });
+
+  closeBtn.addEventListener('click', async () => {
+    if (busy) return;
+    if (transport) { try { await transport.disconnect(); } catch {} transport = null; }
+    panel.classList.remove('is-open');
+    if (activeRoleEl) activeRoleEl.classList.remove('is-active');
+    activeRoleEl = null;
+  });
+
+  startBtn.addEventListener('click', async () => {
+    if (busy || !currentBinUrl) return;
+    busy = true;
+    document.querySelectorAll('.flash-btn').forEach(b => b.disabled = true);
+    startBtn.disabled = true;
+    setStatus('');
+    try {
+      terminal.writeLine('Requesting serial port…');
+      const port = await navigator.serial.requestPort();
+      transport = new Transport(port, true);
+
+      const loader = new ESPLoader({ transport, baudrate: 921600, terminal });
+
+      terminal.writeLine('Connecting to chip…');
+      const chipName = await loader.main();
+      terminal.writeLine(`Connected: ${chipName}`);
+
+      terminal.writeLine(`Downloading firmware (${currentBinUrl})…`);
+      const resp = await fetch(currentBinUrl);
+      if (!resp.ok) throw new Error(`Firmware download failed: HTTP ${resp.status}`);
+      const buf = await resp.arrayBuffer();
+      const data = new Uint8Array(buf);
+      terminal.writeLine(`Got ${(data.length / 1024 / 1024).toFixed(1)} MB. Writing to flash — do not unplug the device…`);
+
+      await loader.writeFlash({
+        fileArray: [{ data, address: 0x0 }],
+        flashMode: 'dio',
+        flashFreq: '80m',
+        flashSize: '16MB',
+        eraseAll: false,
+        compress: true,
+        reportProgress: (fileIndex, written, total) => {
+          const pct = total ? Math.round((written / total) * 100) : 0;
+          barEl.style.width = pct + '%';
+        },
+      });
+
+      terminal.writeLine('Flash complete. Rebooting device…');
+      await loader.after('hard_reset');
+      await transport.disconnect();
+      transport = null;
+
+      setStatus('Done', 'ok');
+      startBtn.textContent = 'Flash again';
+      terminal.writeLine('Done. The device is rebooting into NerdZombieOS now.');
+    } catch (e) {
+      console.error(e);
+      logErr('Error: ' + (e && e.message ? e.message : String(e)));
+      setStatus('Failed', 'err');
+      startBtn.textContent = 'Retry';
+      if (transport) { try { await transport.disconnect(); } catch {} transport = null; }
+    } finally {
+      busy = false;
+      document.querySelectorAll('.flash-btn').forEach(b => b.disabled = !hasSerial);
+      startBtn.disabled = false;
+    }
+  });
+</script>
+<script src="/assets/bgfx.js?v=202611191100" defer></script>
+<script src="/assets/visit-counter.js?v=202611191100" defer></script>
+<script src="/assets/nav-toggle.js?v=202611191100" defer></script>
+</body>
+</html>
