@@ -1,5 +1,11 @@
-64c436ff23d1f3da14922f75646bcb9ea4757364aa0b8862fd40cc736a18d23a *TheVault-v1.0.1-beta-windows-amd64-installer.exe
-7851fa4439408daaaf2b0842a45ea5662cf02726f7c1b3976cefd62426683505 *TheVault-v1.0.1-beta-windows-amd64-portable.exe
-e424142c4307173fda25a3051eccbdc1e353fdbde5a894039f5adba9174b3da3 *TheVault-v1.0.1-linux-arm64
-586b8deecd941f384164c569b8485e5c913dfa30a43ddc6eb29e300503d73dab *TheVault-v1.0.0-beta-headless-macos-amd64
-0329b05f2fbdaf6626e558d91b0839b80b602f327a193a89674bbf801eaa8b8e *TheVault-v1.0.0-beta-headless-macos-arm64
+9e740ae3444fd9800967ec9ba614b2d56066755e288c873557f038742784b34e *TheVault-v1.5.0-beta-headless-linux-amd64
+9acaf78e19863fc667164ce00f11c5d31a759bd2166b1ba82caa46a0a6d809ff *TheVault-v1.5.0-beta-headless-linux-arm64
+db2c3e649744de286bd2327c3a61c7fb421f5117d10435557deaae4650b83ddd *TheVault-v1.5.0-beta-headless-macos-amd64
+49830dd1de5d9ec4bde9f35cf937813b9400e5b53f49543695ee47095170642d *TheVault-v1.5.0-beta-headless-macos-arm64
+1f6165636b4f5d8fe27f8488c054306141de71f1c0f0296fdd5d500aaca82fc0 *TheVault-v1.5.0-beta-headless-windows-amd64.exe
+0c5f32c4d1b838586b08b5f91ea1a0eed1f7e2c81a6574376a1a8cefb1faf98d *TheVault-v1.5.0-beta-linux-amd64
+bd69eca913b0b55d7e91d56272f91fa4a5484051d6b7ea596c56eb842061c960 *TheVault-v1.5.0-beta-linux-arm64
+7ed52b12f12f2c5f68a0c9ad9d1c49c65943f2fc094e8d3675500c51cd1d7f84 *TheVault-v1.5.0-beta-macos-amd64.zip
+48bbfd275106877ac3121631b90effd84cadc4e3a342ad05d0595d9ce6c3e1a6 *TheVault-v1.5.0-beta-macos-arm64.zip
+a163e9f92beaeb714d3c95c2b29db09e069c5d56078fc1bd5634f20f34d44049 *TheVault-v1.5.0-beta-windows-amd64-installer.exe
+8ab3845a07779e69be8cc6723931e2cab3f9ed50bd0cff3ec63c926bb07b2e40 *TheVault-v1.5.0-beta-windows-amd64-portable.exe

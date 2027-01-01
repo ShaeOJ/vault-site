@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>TheVault — Free Solo &amp; Proxy Bitcoin Mining Software | Underground Roots</title>
-<meta name="description" content="TheVault is a free, open-source Stratum V1 mining app for Bitcoin, Bitcoin Cash, DigiByte &amp; more. Mine solo against your own node or relay to a pool — no fees, no custody. Windows/Linux download, Beta v1.0.1.">
-<meta name="keywords" content="bitcoin mining software, solo mining app, stratum server, ASIC mining software, bitaxe mining pool, proxy mining, open source miner, TheVault, GoVault, Underground Roots">
+<meta name="description" content="TheVault is a free, open-source Stratum V1/V2 mining app for Bitcoin, Bitcoin Cash, DigiByte &amp; more. Mine solo against your own node, relay to a pool, or go Stratum V2 Sovereign with Job Declaration — pick your own block's transactions. No fees, no custody. Windows/Linux/macOS download, Beta v1.5.0.">
+<meta name="keywords" content="bitcoin mining software, solo mining app, stratum server, stratum v2, job declaration, sv2 sovereign, ASIC mining software, bitaxe mining pool, proxy mining, open source miner, TheVault, GoVault, Underground Roots">
 <meta name="author" content="Shae Jones Thomson">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://vault.undergroundroots.ca/thevault.html">
@@ -15,7 +15,7 @@
 <!-- Open Graph -->
 <meta property="og:site_name" content="Underground Roots Software">
 <meta property="og:title" content="TheVault — Free Solo &amp; Proxy Bitcoin Mining Software">
-<meta property="og:description" content="Point your ASICs at your own node, or relay to an upstream pool. Free, open-source, no fees. Download for Windows &amp; Linux — Beta v1.0.1.">
+<meta property="og:description" content="Point your ASICs at your own node, relay to a pool, or mine Stratum V2 Sovereign with Job Declaration. Free, open-source, no fees. Download for Windows, Linux &amp; macOS — Beta v1.5.0.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vault.undergroundroots.ca/thevault.html">
 <meta property="og:image" content="https://vault.undergroundroots.ca/assets/thevault-logo.png">
@@ -27,7 +27,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="TheVault — Free Solo &amp; Proxy Bitcoin Mining Software">
-<meta name="twitter:description" content="Point your ASICs at your own node, or relay to an upstream pool. Free, open-source, no fees. Beta v1.0.1.">
+<meta name="twitter:description" content="Point your ASICs at your own node, relay to a pool, or mine Stratum V2 Sovereign with Job Declaration. Free, open-source, no fees. Beta v1.5.0.">
 <meta name="twitter:image" content="https://vault.undergroundroots.ca/assets/thevault-logo.png">
 
 <link rel="icon" type="image/x-icon" href="/assets/thevault-favicon.ico">
@@ -43,10 +43,10 @@
       "name": "TheVault",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows, Linux, macOS",
-      "softwareVersion": "1.0.1-beta",
-      "description": "A free, open-source Stratum V1 mining server for solo or proxy Bitcoin-family mining. Point your ASICs at your own full node, or relay them to an upstream pool.",
+      "softwareVersion": "1.5.0-beta",
+      "description": "A free, open-source Stratum V1/V2 mining server for solo, proxy, or Stratum V2 Sovereign (Job Declaration) Bitcoin-family mining. Point your ASICs at your own full node, relay them to an upstream pool, or declare your own block's transactions to a Job-Declaration-capable pool.",
       "url": "https://vault.undergroundroots.ca/thevault.html#downloads",
-      "downloadUrl": "https://vault.undergroundroots.ca/downloads/TheVault-v1.0.1-beta-windows-amd64-installer.exe",
+      "downloadUrl": "https://vault.undergroundroots.ca/downloads/TheVault-v1.5.0-beta-windows-amd64-installer.exe",
       "image": "https://vault.undergroundroots.ca/assets/thevault-logo.png",
       "author": { "@type": "Person", "name": "Shae Jones Thomson", "url": "https://github.com/ShaeOJ" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -112,11 +112,11 @@
     <p class="tag">Point your machinery at your own node. Keep the block. Keep the reward.</p>
     <p class="sub">A free, open-source desktop app for solo or proxy Bitcoin-family mining — no middlemen, no custody, no pool fees unless you want them.</p>
     <div class="cta">
-      <a class="btn primary" href="#downloads">Download — Beta v1.0.1</a>
+      <a class="btn primary" href="#downloads">Download — Beta v1.5.0</a>
       <a class="btn" href="https://asicpool.space">No node? Mine on ASICpool ↗</a>
       <a class="btn ghost" href="#howto">How it works</a>
     </div>
-    <p class="honest"><span class="badge badge-beta">BETA</span>&nbsp; v1.0.1 — actively developed, unsigned binaries, verify checksums before running.</p>
+    <p class="honest"><span class="badge badge-beta">BETA</span>&nbsp; v1.5.0 — actively developed, unsigned binaries, verify checksums before running.</p>
   </section>
 
   <section id="about" class="band">
@@ -132,6 +132,11 @@
         <div class="ico">🛰️</div>
         <h3>Proxy / relay mode</h3>
         <p>No full node? Forward your whole miner fleet to an upstream pool over one clean connection — ASICpool presets built in — with optional per-miner pass-through for correct individual worker stats.</p>
+      </div>
+      <div class="card">
+        <div class="ico">⚖️</div>
+        <h3>New: Stratum V2 Sovereign</h3>
+        <p>A real Stratum V2 Job Declaration Client. Your ASIC still speaks plain V1 to TheVault — but TheVault's own connection to a Job-Declaration-capable pool lets <i>you</i> pick the transaction set and build the coinbase, not the pool. The pool only validates what you declare; it never chooses a transaction.</p>
       </div>
       <div class="card">
         <div class="ico">🏠</div>
@@ -182,36 +187,45 @@
 
   <section id="downloads" class="band alt">
     <h2><span class="num">04</span> Downloads</h2>
-    <p class="lead">Free and open-source. Full desktop GUI on Windows and Linux; macOS runs the same core headless (dashboard over your browser) while the native Mac build is sorted out.</p>
+    <p class="lead">Free and open-source. Full native desktop GUI on Windows, Linux, and macOS, plus a headless build for every platform if you'd rather run it on a screenless box and open the dashboard in a browser.</p>
 
     <div class="app-card">
       <img class="app-logo" src="/assets/thevault-logo.png" alt="">
       <div>
         <div class="app-head">
           <h3>TheVault</h3>
-          <span class="badge badge-beta">Beta v1.0.1</span>
+          <span class="badge badge-beta">Beta v1.5.0</span>
           <span class="badge badge-plat">Windows</span>
-          <span class="badge badge-plat">Linux (ARM64)</span>
-          <span class="badge badge-soon">macOS — headless only</span>
+          <span class="badge badge-plat">Linux</span>
+          <span class="badge badge-plat">macOS</span>
         </div>
-        <p class="app-tagline">Stratum V1 solo/proxy mining app. Point your ASICs at your own node, or relay them to an upstream pool — your choice.</p>
+        <p class="app-tagline">Stratum V1/V2 solo, proxy, and SV2 Sovereign (Job Declaration) mining app. Point your ASICs at your own node, relay them to an upstream pool, or declare your own block's transactions — your choice.</p>
         <div class="app-dl">
-          <a class="btn primary" href="/downloads/TheVault-v1.0.1-beta-windows-amd64-installer.exe">Windows Installer (.exe)</a>
-          <a class="btn" href="/downloads/TheVault-v1.0.1-beta-windows-amd64-portable.exe">Windows Portable (.exe)</a>
-          <a class="btn" href="/downloads/TheVault-v1.0.1-linux-arm64">Linux ARM64 (Raspberry Pi, etc.)</a>
+          <a class="btn primary" href="/downloads/TheVault-v1.5.0-beta-windows-amd64-installer.exe">Windows Installer (.exe)</a>
+          <a class="btn" href="/downloads/TheVault-v1.5.0-beta-windows-amd64-portable.exe">Windows Portable (.exe)</a>
+          <a class="btn" href="/downloads/TheVault-v1.5.0-beta-linux-amd64">Linux x64</a>
+          <a class="btn" href="/downloads/TheVault-v1.5.0-beta-linux-arm64">Linux ARM64 (Raspberry Pi, etc.)</a>
+          <a class="btn" href="/downloads/TheVault-v1.5.0-beta-macos-arm64.zip">macOS Apple Silicon</a>
+          <a class="btn" href="/downloads/TheVault-v1.5.0-beta-macos-amd64.zip">macOS Intel</a>
           <a class="btn ghost" href="https://github.com/ShaeOJ/GoVault">Source code ↗</a>
         </div>
         <div class="app-dl" style="margin-top:10px;">
-          <a class="btn" href="/downloads/TheVault-v1.0.0-beta-headless-macos-amd64">macOS Intel — headless</a>
-          <a class="btn" href="/downloads/TheVault-v1.0.0-beta-headless-macos-arm64">macOS Apple Silicon — headless</a>
+          <span class="app-meta" style="margin-right:6px;">Headless (same core, dashboard over HTTP instead of a native window):</span>
+          <a class="btn" href="/downloads/TheVault-v1.5.0-beta-headless-windows-amd64.exe">Windows</a>
+          <a class="btn" href="/downloads/TheVault-v1.5.0-beta-headless-linux-amd64">Linux x64</a>
+          <a class="btn" href="/downloads/TheVault-v1.5.0-beta-headless-linux-arm64">Linux ARM64</a>
+          <a class="btn" href="/downloads/TheVault-v1.5.0-beta-headless-macos-amd64">macOS Intel</a>
+          <a class="btn" href="/downloads/TheVault-v1.5.0-beta-headless-macos-arm64">macOS Apple Silicon</a>
         </div>
-        <p class="app-meta">The macOS native desktop build currently fails in CI (a Wails/Xcode linker conflict) — the headless builds above run the identical mining core and dashboard, just served over HTTP to your browser instead of a native window, until that's fixed. SHA-256 checksums in <a href="/downloads/THEVAULT_SHA256SUMS.txt">THEVAULT_SHA256SUMS.txt</a> — verify before running. Unsigned binaries: Windows SmartScreen / macOS Gatekeeper will warn on first run.</p>
+        <p class="app-meta">SHA-256 checksums in <a href="/downloads/THEVAULT_SHA256SUMS.txt">THEVAULT_SHA256SUMS.txt</a> — verify before running. Unsigned binaries: Windows SmartScreen / macOS Gatekeeper will warn on first run; on macOS, right-click the app and choose Open the first time to bypass Gatekeeper.</p>
       </div>
     </div>
 
-    <p class="note"><b>Linux system requirement:</b> the Linux build needs <code>libwebkit2gtk-4.1-0</code> + <code>libgtk-3-0</code> installed (the GUI renders via your system's WebKitGTK, not a bundled browser). On Debian/Ubuntu/Raspberry Pi OS: <code>sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0</code>. <b>v1.0.1 fixes a launch failure</b> ("<code>libwebkit2gtk-4.0.so.37: cannot open shared object file</code>") hit by users on current-gen distros that ship only WebKitGTK 4.1 — v1.0.0's Linux build linked against the older, now-uncommon 4.0. If you're still on v1.0.0, re-download above.</p>
+    <p class="note"><b>New in v1.5.0 — Stratum V2 Sovereign:</b> a new mining mode alongside Solo and Proxy. Point it at a pool's SV2 listener for non-custodial Stratum V2 relay (the pool still builds the block, but pays your address directly), or — if the pool runs a Job Declaration server and you give TheVault your own node — let TheVault build the block template itself: pick the transaction set, build the coinbase, and decide how much of the reward goes to the pool's symbolic "tip" versus your own address. Proven end to end on real hardware: a real ASIC mining genuine accepted shares against a job whose transactions TheVault itself selected from its own node's mempool.</p>
 
-    <p class="note"><b>Verifying a download:</b> on Windows, run <code>certutil -hashfile TheVault-v1.0.1-beta-windows-amd64-installer.exe SHA256</code> and compare the output against <code>THEVAULT_SHA256SUMS.txt</code>.</p>
+    <p class="note"><b>Linux system requirement:</b> the Linux build needs <code>libwebkit2gtk-4.1-0</code> + <code>libgtk-3-0</code> installed (the GUI renders via your system's WebKitGTK, not a bundled browser). On Debian/Ubuntu/Raspberry Pi OS: <code>sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0</code>.</p>
+
+    <p class="note"><b>Verifying a download:</b> on Windows, run <code>certutil -hashfile TheVault-v1.5.0-beta-windows-amd64-installer.exe SHA256</code> and compare the output against <code>THEVAULT_SHA256SUMS.txt</code>.</p>
   </section>
 
 </main>
